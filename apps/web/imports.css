@@ -1,0 +1,422 @@
+.imports {
+  max-width: 760px;
+  margin: 32px auto 64px;
+  padding: 48px 60px;
+  font-variant-numeric: tabular-nums;
+}
+.imports :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+.imports h3 {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.imports p {
+  text-wrap: pretty;
+  color: var(--muted);
+}
+.imports > p {
+  margin: 8px 0 24px;
+}
+.imports :is(button, label, summary, p, small) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.imports :is(input, textarea, select, button, summary, [tabindex]) {
+  scroll-margin: 80px 0 32px;
+}
+.imports fieldset {
+  border: none;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+.import-step,
+.imports .jobs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+}
+.import-step:last-child {
+  padding-bottom: 0;
+}
+.import-step h2 small {
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.step-number {
+  display: inline-block;
+  color: var(--muted);
+  font-size: 17px;
+  font-weight: 650;
+  margin-right: 4px;
+  vertical-align: 2px;
+}
+.import-row,
+.outline button,
+.make-book,
+.job-actions,
+.local-actions,
+.fixes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.import-row,
+.outline button,
+.make-book {
+  justify-content: space-between;
+}
+.import-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.imports label {
+  display: block;
+  font-weight: 650;
+  min-width: 0;
+}
+.imports :is(input:not([type='file'], [type='radio']), select, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  min-width: 0;
+  border-radius: 6px;
+  border: 1px solid var(--field);
+  background: var(--sheet);
+  padding: 8px 12px;
+  margin-top: 4px;
+  font-weight: 400;
+}
+.imports textarea {
+  resize: vertical;
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.imports :is(textarea, input)::placeholder {
+  color: var(--muted);
+}
+.imports .drop-file {
+  text-wrap: balance;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px dashed var(--field);
+  border-radius: 6px;
+  padding: 24px 16px;
+  font-weight: 650;
+  line-height: 1.55;
+}
+.imports .drop-file:hover,
+.dragging .drop-file,
+.imports summary:hover,
+.outline button:hover {
+  background: color-mix(in srgb, var(--desk) 50%, var(--sheet));
+}
+.dragging .drop-file {
+  outline: 2px solid var(--ink);
+}
+.source-count {
+  margin-top: -12px;
+}
+.source-count small:last-child {
+  margin-left: auto;
+}
+.detected-questions {
+  gap: 8px;
+}
+.detected-questions small {
+  color: var(--ink);
+  font-size: 14px;
+}
+.imports .import-warning,
+.imports [role='alert'] {
+  color: var(--warn);
+}
+.imports > .import-warning {
+  margin: 16px 0;
+}
+.import-warning svg {
+  margin-right: 4px;
+}
+.imports summary {
+  min-height: 44px;
+  padding: 10px 0;
+  cursor: pointer;
+  font-weight: 650;
+}
+.imports .outline {
+  margin-top: -8px;
+  margin-bottom: -8px;
+}
+.outline ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.outline li,
+.original,
+.recognized,
+.partial section,
+.jobs article + article {
+  border-top: 1px solid var(--line);
+}
+.outline button {
+  width: 100%;
+  text-align: left;
+  padding: 8px 0;
+}
+.pdf-range,
+.question-edit,
+.workbook-preview,
+.setup,
+.imports .runtime,
+.imports .connect,
+.local-ai,
+.partial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.question-mode {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.question-mode button {
+  color: var(--muted);
+  font-weight: 650;
+  border-bottom: 2px solid transparent;
+}
+.question-mode [aria-pressed='true'] {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.question-mode + label textarea {
+  margin-top: 0;
+}
+.question-example {
+  margin-top: -8px;
+}
+.question-example pre {
+  margin: 0 0 12px;
+  font: inherit;
+  white-space: pre-wrap;
+}
+.import-step > .secondary,
+.workbook-preview > button,
+.question-edit > button,
+.connect > button {
+  justify-self: start;
+}
+.recognized {
+  padding-top: 12px;
+  white-space: pre-wrap;
+}
+.recognized ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 32px;
+  padding-left: 24px;
+  margin: 8px 0;
+}
+.recognized li::marker {
+  color: var(--muted);
+}
+.imports .original summary {
+  display: grid;
+  grid-template-columns: 16px auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 12px 0;
+  list-style: none;
+}
+.original summary::-webkit-details-marker {
+  display: none;
+}
+.original[open] > summary > svg {
+  transform: rotate(90deg);
+}
+.question-excerpt {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+.question-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.question-edit {
+  padding: 8px 0 24px;
+}
+.imports .methods label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  padding: 12px 0;
+}
+.imports .methods label:first-of-type {
+  padding-top: 4px;
+}
+.imports .methods label:last-child {
+  padding-bottom: 4px;
+}
+.methods input {
+  accent-color: var(--action);
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin: 3px 0 0;
+}
+.methods small,
+.runtime small {
+  display: block;
+  margin-top: 4px;
+  text-wrap: pretty;
+}
+.local-ai,
+.imports .connect,
+.partial {
+  padding: 16px;
+  border-left: 3px solid var(--field);
+  background: color-mix(in srgb, var(--desk) 50%, var(--sheet));
+}
+.setup {
+  margin-bottom: 16px;
+  gap: 8px;
+}
+.setup strong {
+  margin-top: 8px;
+}
+.setup code {
+  background: var(--sheet);
+  padding: 8px;
+  user-select: all;
+  font-size: 14px;
+}
+.local-actions {
+  margin-top: 8px;
+}
+.runtime button {
+  max-width: 100%;
+}
+.imports .usage {
+  color: var(--action);
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.make-book {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  margin-top: 8px;
+  gap: 16px;
+}
+.make-book > div {
+  flex: 1;
+  min-width: 0;
+}
+.make-book p {
+  font-size: 13px;
+  margin-top: 4px;
+}
+#import-guidance > button {
+  display: flex;
+  text-align: left;
+  font-size: 14px;
+}
+.make-book button.primary {
+  padding: 12px 24px;
+}
+.imports .jobs article + article,
+.partial section {
+  padding-top: 16px;
+}
+.jobs article > p {
+  margin: 4px 0 8px;
+}
+.jobs article > .partial {
+  margin-top: 16px;
+}
+.partial p {
+  color: var(--ink);
+  white-space: pre-wrap;
+  line-height: 1.8;
+}
+.imports .confirm {
+  max-height: 92dvh;
+  overflow: auto;
+}
+.imports .confirm p {
+  margin: 12px 0;
+}
+.imports .confirm footer {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+@media (max-width: 767px) {
+  .imports {
+    margin: 0 auto;
+    padding: 32px 20px 48px;
+    min-height: calc(100svh - 56px);
+  }
+  .imports h1 {
+    font-size: 28px;
+  }
+  .imports :is(input, select, textarea) {
+    font-size: 16px;
+  }
+  .import-step,
+  .imports .jobs {
+    padding: 24px 0;
+  }
+  .imports .drop-file {
+    padding: 12px;
+    gap: 8px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 620px) {
+  .workbook-header:has([role='status']) h3 {
+    flex-basis: 100%;
+  }
+  .imports .original summary {
+    grid-template-columns: 16px auto minmax(0, 1fr);
+    column-gap: 8px;
+  }
+  .question-meta {
+    grid-column: 2 / -1;
+  }
+}
+@media (max-width: 520px) {
+  .import-fields,
+  .recognized ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pdf-range .import-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .make-book,
+  .imports .confirm footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .imports .confirm {
+    padding: 20px;
+  }
+  .detected-questions button {
+    width: 100%;
+  }
+}

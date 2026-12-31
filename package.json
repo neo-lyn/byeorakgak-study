@@ -1,0 +1,46 @@
+{
+  "name": "byeorakgak",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.13.1"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts && npm run build:demo",
+    "build:demo": "node scripts/demo.ts",
+    "start": "node --disable-warning=ExperimentalWarning scripts/start.ts",
+    "import": "node --disable-warning=ExperimentalWarning scripts/import.ts",
+    "skill": "node scripts/skill.ts",
+    "pretest": "npm run build",
+    "test:web": "npm run build && playwright test tests/browser --workers=1 --reporter=list",
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "demo": "node --disable-warning=ExperimentalWarning examples/replay.ts",
+    "demo:transfer": "node --disable-warning=ExperimentalWarning examples/transfer.ts",
+    "demo:verify": "node --disable-warning=ExperimentalWarning examples/verify-loop.ts",
+    "format": "prettier --write \"**/*.{ts,tsx}\" \"apps/**/*.{html,css}\"",
+    "lint": "oxlint --deny-warnings apps adapters core scripts prompts examples evals tests",
+    "check": "npm run typecheck && npm run lint && npm test && prettier --check \"**/*.{ts,tsx}\" \"apps/**/*.{html,css}\""
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "oxlint": "1.99.0",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "jose": "6.3.1",
+    "katex": "0.19.1",
+    "lucide-react": "1.90.0",
+    "pdfjs-dist": "6.5.438",
+    "pretendard": "1.3.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

@@ -1,0 +1,45 @@
+@font-face {
+  font-family: Pretendard;
+  src: url('pretendard/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --desk: #e9ebee;
+  --sheet: #fff;
+  --ink: #1c1f24;
+  --muted: #565d68;
+  --line: #d0d5db;
+  --field: #7a828e;
+  --flag: #ffce1f;
+  --flag-soft: #fff2b8;
+  --pen: #c8281e;
+  --warn: #8f3a0b;
+  --action: #1c1f24;
+  --on-action: #fff;
+  --font: Pretendard, sans-serif;
+  font-family: var(--font);
+  --reading: 18px;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --desk: #131518;
+  --sheet: #1d2025;
+  --ink: #e8eaed;
+  --muted: #a3a9b3;
+  --line: #353a42;
+  --field: #7c848f;
+  --flag-soft: #3d3516;
+  --pen: #ff8a7f;
+  --warn: #f2a277;
+  --action: #e8eaed;
+  --on-action: #15171a;
+  color-scheme: dark;
+}
+:root[data-reading='20'] {
+  --reading: 20px;
+}
+:root[data-reading='23'] {
+  --reading: 23px;
+}

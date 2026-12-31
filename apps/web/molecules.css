@@ -1,0 +1,88 @@
+.molecules {
+  background:
+    radial-gradient(#adcaf525 0.8px, transparent 1px) 0 0 / 15px 15px,
+    linear-gradient(130deg, #203854, #101c30);
+  padding: 12px 20px 8px;
+  border-radius: 9px;
+  color: #f8fbff;
+  margin: 16px auto;
+  max-width: 580px;
+  container-type: inline-size;
+  font: 600 15px/1.45 var(--font);
+  letter-spacing: 0;
+}
+.molecules figcaption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #ffda58;
+  font-size: 14px;
+  font-weight: 750;
+}
+.molecules figcaption::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.molecules figcaption span {
+  font-size: 13px;
+  color: #c8d8ef;
+  margin-left: auto;
+  font-weight: 500;
+}
+.substance {
+  display: grid;
+  grid-template-columns: max(23%, 80px) 1fr;
+  align-items: center;
+  padding: 6px 0;
+}
+.substance + .substance {
+  border-top: 1px dashed #afc8ec59;
+}
+.substance small {
+  display: block;
+  color: #c3d2e8;
+  font-weight: 500;
+  font-size: 13px;
+}
+.models {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.models svg {
+  display: block;
+  width: 100%;
+  max-height: 61px;
+  filter: drop-shadow(0 4px 2px #0004);
+}
+.models[data-count='9'] {
+  grid-template-columns: repeat(5, 1fr);
+}
+.models[data-count='9'] svg {
+  max-height: 42px;
+}
+@container (max-width:340px) {
+  .substance {
+    grid-template-columns: 26% 1fr;
+    font-size: 13px;
+    min-height: 51px;
+  }
+  .substance small {
+    font-size: 12px;
+  }
+  .models[data-count='9'] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .models[data-count='9'] svg {
+    max-height: 34px;
+  }
+}
+@media (max-width: 540px) {
+  .molecules {
+    padding: 10px 12px 6px;
+    margin: 12px 0;
+  }
+}

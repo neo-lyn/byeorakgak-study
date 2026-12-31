@@ -1,0 +1,234 @@
+.tour-view {
+  display: contents;
+}
+body:has(.topbar .menu) .coach {
+  visibility: hidden;
+}
+.example-import input,
+.example-import textarea,
+.example-import select {
+  pointer-events: none;
+}
+#app:is([data-guide='score'], [data-guide='library']) #content {
+  padding-top: var(--coach-space);
+}
+#app[data-guide='revised'] .reading-note {
+  margin-top: 10px;
+}
+@media (max-width: 1049px) {
+  #app[data-guide='read'] #content {
+    padding-top: var(--coach-space);
+  }
+  .intro:has([data-focus]),
+  .exam-option:has([data-focus]),
+  .reading-note:has([data-focus]),
+  .change:has([data-focus]),
+  .detected-questions:has([data-focus]) {
+    padding-bottom: var(--coach-space);
+  }
+  .drop-file[data-focus] {
+    margin-bottom: var(--coach-space);
+  }
+}
+@media (min-width: 1050px) {
+  #app[data-guide='revised'] .reading-note {
+    padding-top: 10px;
+  }
+  body:has([data-guide='revised']) .coach {
+    width: min(310px, calc(50vw - 398px));
+    min-width: 236px;
+  }
+}
+.make-book:has([data-focus]) {
+  padding-bottom: calc(var(--coach-space) + 12px);
+}
+
+[data-focus] {
+  outline: 4px solid #ffc900 !important;
+  outline-offset: 4px;
+  box-shadow:
+    0 0 0 4px var(--sheet),
+    0 0 0 9px #79580052,
+    0 0 0 14px #ffc90035 !important;
+  border-radius: 6px;
+}
+.coach {
+  --guide: #172437;
+  position: fixed;
+  z-index: 15;
+  left: 12px;
+  top: 12px;
+  width: min(342px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 6px 20px 5px;
+  background: var(--guide);
+  color: #ffffff;
+  border-radius: 14px;
+  box-shadow:
+    0 8px 30px #03132835,
+    0 0 0 1px #98acc855;
+  font: 500 15px/1.55 var(--font);
+  letter-spacing: -0.012em;
+  text-align: left;
+}
+.coach::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  position: absolute;
+  background: var(--guide);
+  transform: rotate(45deg);
+}
+.coach[data-edge='none']::before {
+  display: none;
+}
+.coach[data-edge='top']::before {
+  left: calc(var(--pin) - 8px);
+  top: -7px;
+}
+.coach[data-edge='bottom']::before {
+  left: calc(var(--pin) - 8px);
+  bottom: -7px;
+}
+.coach[data-edge='left']::before {
+  top: calc(var(--pin) - 8px);
+  left: -7px;
+}
+.coach[data-edge='right']::before {
+  top: calc(var(--pin) - 8px);
+  right: -7px;
+}
+.coach header,
+.coach b,
+.coach button,
+.guide-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.coach header {
+  gap: 12px;
+  color: #ffdc55;
+  font-size: 14px;
+}
+.coach header span {
+  color: #c6d3e5;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.coach button {
+  font-size: 14px;
+  color: white;
+  font-weight: 600;
+  min-width: 44px;
+  justify-content: center;
+  min-height: 44px;
+}
+.coach button:focus-visible {
+  outline: 2px solid var(--flag);
+  outline-offset: 0;
+}
+.coach button:hover {
+  color: var(--flag);
+}
+.coach header button {
+  margin-left: auto;
+  margin-right: -12px;
+}
+.coach strong {
+  display: block;
+  font-size: 19px;
+  letter-spacing: -0.03em;
+  line-height: 1.32;
+  margin-bottom: 6px;
+  color: white;
+  font-weight: 760;
+}
+.coach p {
+  font-size: 15px;
+  color: #dae4f1;
+  margin: 0 0 5px;
+  line-height: 1.5;
+}
+.guide-nav {
+  gap: 16px;
+  margin-top: 5px;
+}
+.guide-progress {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+.guide-progress span {
+  background: #495465;
+  height: 4px;
+  border-radius: 4px;
+  flex: 1;
+}
+.guide-progress i {
+  height: 100%;
+  display: block;
+  background: var(--flag);
+  border-radius: 4px;
+}
+.finish {
+  max-width: 680px;
+  margin: 6vh auto;
+  padding: clamp(22px, 5vw, 52px);
+}
+.finish h1 {
+  margin: 10px 0 15px;
+}
+.finish p {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.finish ol {
+  padding-left: 22px;
+  margin: 28px 0;
+}
+.finish li {
+  padding: 12px 0;
+}
+.finish b {
+  font-size: 18px;
+}
+.finish .primary {
+  text-decoration: none;
+}
+@media (max-width: 520px), (max-height: 630px) {
+  .coach {
+    padding: 0 16px 2px;
+  }
+  .coach header {
+    font-size: 13px;
+  }
+  .coach strong {
+    font-size: 17px;
+  }
+  .coach p {
+    font-size: 14px;
+  }
+  .guide-nav {
+    margin-top: 0;
+  }
+  .finish {
+    margin: 0;
+  }
+}
+@media (max-height: 470px) {
+  .coach p,
+  .guide-progress {
+    display: none;
+  }
+  .coach {
+    width: min(255px, 60vw);
+  }
+  .coach strong {
+    font-size: 15px;
+  }
+  .guide-nav {
+    justify-content: space-between;
+  }
+}
